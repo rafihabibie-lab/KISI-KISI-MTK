@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Fungsi Kuadrat & Invers</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --bg: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --text: #1F2937;
+            --success: #10B981;
+            --error: #EF4444;
+            --border: #E5E7EB;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+
+        header {
+            text-align: center; padding: 50px 20px;
+            background: linear-gradient(135deg, var(--primary), #818CF8);
+            color: white; border-radius: 15px; margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .container { max-width: 950px; margin: 0 auto; }
+        
+        .section-title {
+            text-align: center; margin: 50px 0 30px; color: var(--primary);
+            font-size: 1.8em; border-bottom: 3px solid var(--primary);
+            display: inline-block; padding-bottom: 5px;
+        }
+
+        /* --- MATERI DETAIL (ACCORDION) --- */
+        .materi-section {
+            background: var(--card-bg); border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); margin-bottom: 15px;
+            overflow: hidden; border: 1px solid var(--border);
+        }
+
+        .materi-header {
+            background: #F8FAFC; padding: 20px; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1.1em; color: var(--primary); transition: background 0.3s;
+        }
+
+        .materi-header:hover { background: #EEF2FF; }
+        .materi-header::after { content: '+'; font-size: 1.5em; font-weight: bold; transition: transform 0.3s; }
+        .materi-section.active .materi-header::after { transform: rotate(45deg); }
+
+        .materi-content {
+            padding: 0 20px; max-height: 0; overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease;
+        }
+
+        .materi-section.active .materi-content {
+            padding: 20px; max-height: 4000px; border-top: 1px solid var(--border);
+        }
+
+        .materi-content h3 { margin: 20px 0 10px; color: #374151; }
+        .materi-content p { margin-bottom: 12px; text-align: justify;}
+        .materi-content ul, .materi-content ol { margin-left: 25px; margin-bottom: 15px; }
+        
+        .rumus-box {
+            background: #F0FDF4; border-left: 5px solid var(--success);
+            padding: 15px; margin: 15px 0; font-family: 'Courier New', monospace;
+            font-weight: bold; font-size: 1.05em; color: #065F46; overflow-x: auto;
+        }
+
+        .contoh-box { background: #FFFBEB; border-left: 5px solid #F59E0B; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+
+        /* --- VISUALISASI SVG & ANIMASI --- */
+        .visual-box {
+            display: flex; flex-direction: column; align-items: center;
+            background: #F8FAFC; border: 1px dashed #CBD5E1;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .visual-box p { font-size: 0.85em; color: #64748B; margin-top: 10px; text-align: center; font-style: italic; }
+
+        /* Animasi Parabola Draw */
+        .parabola-path {
+            stroke: var(--primary); stroke-width: 4; fill: none;
+            stroke-dasharray: 1000; stroke-dashoffset: 1000;
+            animation: drawCurve 2s ease-in-out forwards;
+        }
+        @keyframes drawCurve { to { stroke-dashoffset: 0; } }
+
+        /* Animasi Garis Horizontal Uji Invers */
+        .test-line {
+            stroke: var(--error); stroke-width: 2; stroke-dasharray: 5;
+            animation: moveLine 3s infinite alternate ease-in-out;
+        }
+        @keyframes moveLine {
+            0% { transform: translateY(130px); }
+            100% { transform: translateY(40px); }
+        }
+
+        /* Animasi Pencerminan y = x */
+        .inverse-line {
+            stroke: var(--success); stroke-width: 3; fill: none;
+            stroke-dasharray: 1000; stroke-dashoffset: 1000;
+            animation: drawCurve 2.5s ease-in-out forwards;
+        }
+
+        /* --- KUIS --- */
+        .quiz-container { background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid var(--border); }
+        .question { font-size: 1.1em; font-weight: 600; margin-bottom: 15px; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: #F9FAFB; border: 2px solid #E5E7EB; padding: 12px 20px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 1em; transition: all 0.2s ease; }
+        .option-btn:hover { border-color: var(--primary); background: #EEF2FF; }
+        .option-btn.correct { background: #D1FAE5; border-color: var(--success); color: #065F46; font-weight: bold; }
+        .option-btn.wrong { background: #FEE2E2; border-color: var(--error); color: #991B1B; }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
+        .explanation { display: none; margin-top: 15px; padding: 15px; background: #F8FAFC; border-left: 4px solid var(--primary); border-radius: 5px; font-size: 0.95em; }
+        .score-board { display: none; text-align: center; background: var(--primary); color: white; padding: 30px; border-radius: 12px; margin-top: 40px; font-size: 1.5em; font-weight: bold; }
+
+        @media (min-width: 768px) { .options { display: grid; grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Modul Matematika Kelas 11</h1>
+        <p>Fungsi Kuadrat & Fungsi Invers (Dilengkapi Visualisasi)</p>
+    </header>
+
+    <div style="text-align: center;">
+        <h2 class="section-title">📚 Modul Pembelajaran Detail</h2>
+        <p style="margin-bottom: 30px;">Klik pada judul materi untuk membuka penjelasan dan melihat animasinya.</p>
+    </div>
+
+    <div id="materi-wrapper">
+        
+        <!-- MATERI 1 -->
+        <div class="materi-section">
+            <div class="materi-header" onclick="toggleMateri(this)">1. Konsep Dasar & Karakteristik Fungsi Kuadrat</div>
+            <div class="materi-content">
+                <p>Fungsi kuadrat adalah fungsi dengan bentuk umum:</p>
+                <div class="rumus-box">f(x) = ax² + bx + c (dengan a ≠ 0)</div>
+                <p>Grafiknya berbentuk kurva melengkung yang disebut <strong>Parabola</strong>.</p>
+                
+                <!-- ANIMASI 1: KURVA PARABOLA -->
+                <div class="visual-box">
+                    <svg viewBox="0 0 200 200" style="width:100%; max-width:250px; height:auto;">
+                        <line x1="10" y1="100" x2="190" y2="100" stroke="#94A3B8" stroke-width="2" />
+                        <line x1="100" y1="10" x2="100" y2="190" stroke="#94A3B8" stroke-width="2" />
+                        <path class="parabola-path" d="M 20 20 Q 100 200 180 20" />
+                        <circle cx="100" cy="110" r="5" fill="var(--error)" />
+                        <text x="110" y="120" font-size="12" fill="var(--error)" font-weight="bold">Titik Puncak</text>
+                    </svg>
+                    <p>Animasi: Proses terbentuknya kurva parabola.</p>
+                </div>
+
+                <h3>Karakteristik:</h3>
+                <ul>
+                    <li>Jika <strong>a > 0</strong>, parabola terbuka ke atas (punya nilai minimum).</li>
+                    <li>Jika <strong>a < 0</strong>, parabola terbuka ke bawah (punya nilai maksimum).</li>
+                    <li>Grafik memotong sumbu Y di titik (0, c).</li>
+                </ul>
+                <div class="rumus-box">Titik Puncak (xₚ, yₚ) = (-b/2a, -(b²-4ac)/4a)</div>
+            </div>
+        </div>
+
+        <!-- MATERI 2 -->
+        <div class="materi-section">
+            <div class="materi-header" onclick="toggleMateri(this)">2. Diskriminan (D) & Hubungannya dengan Sumbu X</div>
+            <div class="materi-content">
+                <p>Diskriminan menentukan posisi grafik terhadap sumbu X.</p>
+                <div class="rumus-box">D = b² - 4ac</div>
+                
+                <!-- ANIMASI 2: 3 KONDISI DISKRIMINAN -->
+                <div class="visual-box" style="flex-direction: row; flex-wrap: wrap; justify-content: space-around;">
+                    <div style="text-align: center;">
+                        <svg viewBox="0 0 100 100" style="width:100px; height:100px;">
+                            <line x1="10" y1="50" x2="90" y2="50" stroke="#94A3B8" stroke-width="2"/>
+                            <path d="M 10 20 Q 50 100 90 20" stroke="var(--success)" stroke-width="3" fill="none"/>
+                            <circle cx="25" cy="50" r="3" fill="var(--error)"/>
+                            <circle cx="75" cy="50" r="3" fill="var(--error)"/>
+                        </svg>
+                        <p><strong>D > 0</strong><br>2 Titik Potong</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <svg viewBox="0 0 100 100" style="width:100px; height:100px;">
+                            <line x1="10" y1="50" x2="90" y2="50" stroke="#94A3B8" stroke-width="2"/>
+                            <path d="M 10 20 Q 50 100 90 20" stroke="#F59E0B" stroke-width="3" fill="none"/>
+                            <circle cx="50" cy="50" r="3" fill="var(--error)"/>
+                        </svg>
+                        <p><strong>D = 0</strong><br>1 Titik Potong</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <svg viewBox="0 0 100 100" style="width:100px; height:100px;">
+                            <line x1="10" y1="50" x2="90" y2="50" stroke="#94A3B8" stroke-width="2"/>
+                            <path d="M 10 20 Q 50 70 90 20" stroke="var(--error)" stroke-width="3" fill="none"/>
+                        </svg>
+                        <p><strong>D < 0</strong><br>Tidak Memotong</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATERI 3 -->
+        <div class="materi-section">
+            <div class="materi-header" onclick="toggleMateri(this)">3. Cara Menyusun Fungsi Kuadrat</div>
+            <div class="materi-content">
+                <h3>A. Diketahui Titik Puncak (p, q)</h3>
+                <div class="rumus-box">f(x) = a(x - p)² + q</div>
+                
+                <!-- ANIMASI 3: VISUALISASI TITIK PUNCAK -->
+                <div class="visual-box">
+                    <svg viewBox="0 0 200 150" style="width:100%; max-width:250px;">
+                        <line x1="10" y1="120" x2="190" y2="120" stroke="#94A3B8" stroke-width="2" />
+                        <line x1="100" y1="10" x2="100" y2="140" stroke="#94A3B8" stroke-width="2" />
+                        <path class="parabola-path" d="M 30 20 Q 100 150 170 20" />
+                        <line x1="100" y1="85" x2="100" y2="120" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3"/>
+                        <line x1="10" y1="85" x2="100" y2="85" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3"/>
+                        <circle cx="100" cy="85" r="5" fill="var(--error)" />
+                        <text x="105" y="80" font-size="12" font-weight="bold" fill="var(--error)">(p,q)</text>
+                    </svg>
+                    <p>Rumus ini digunakan jika diketahui koordinat puncak (p,q) dan satu titik lain untuk mencari nilai 'a'.</p>
+                </div>
+
+                <h3>B. Diketahui Titik Potong Sumbu X</h3>
+                <div class="rumus-box">f(x) = a(x - x₁)(x - x₂)</div>
+                <h3>C. Diketahui Tiga Titik Sembarang</h3>
+                <p>Gunakan bentuk umum f(x) = ax² + bx + c, lalu selesaikan dengan SPLTV.</p>
+            </div>
+        </div>
+
+        <!-- MATERI 4 -->
+        <div class="materi-section">
+            <div class="materi-header" onclick="toggleMateri(this)">4. Konsep Dasar Fungsi Invers & Uji Garis Horizontal</div>
+            <div class="materi-content">
+                <p>Fungsi invers f⁻¹(x) membalikkan pemetaan fungsi asli. Syaratnya fungsi harus <strong>bijektif (satu-satu)</strong>.</p>
+                
+                <h3>Mengapa Fungsi Kuadrat Tidak Punya Invers?</h3>
+                <p>Karena jika kita tarik garis horizontal, garis tersebut akan memotong kurva di <strong>dua titik</strong>. Artinya, satu nilai y berasal dari dua nilai x (tidak satu-satu).</p>
+
+                <!-- ANIMASI 4: UJI GARIS HORIZONTAL -->
+                <div class="visual-box">
+                    <svg viewBox="0 0 200 200" style="width:100%; max-width:250px;">
+                        <line x1="10" y1="100" x2="190" y2="100" stroke="#94A3B8" stroke-width="2" />
+                        <line x1="100" y1="10" x2="100" y2="190" stroke="#94A3B8" stroke-width="2" />
+                        <path d="M 20 20 Q 100 180 180 20" stroke="var(--primary)" stroke-width="4" fill="none" />
+                        <g class="test-line-group">
+                            <line class="test-line" x1="10" y1="80" x2="190" y2="80" />
+                            <circle cx="45" cy="80" r="4" fill="var(--error)" />
+                            <circle cx="155" cy="80" r="4" fill="var(--error)" />
+                        </g>
+                    </svg>
+                    <p>Animasi: Garis merah bergerak naik-turun. Setiap kali menyentuh kurva, ia memotong di 2 titik sekaligus.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATERI 5 -->
+        <div class="materi-section">
+            <div class="materi-header" onclick="toggleMateri(this)">5. Invers Fungsi Kuadrat (Domain Terbatas) & Pencerminan</div>
+            <div class="materi-content">
+                <p>Agar fungsi kuadrat punya invers, domainnya harus dibatasi (misal x ≥ xₚ).</p>
+                <div class="contoh-box">
+                    <strong>Contoh:</strong> f(x) = x² - 4x + 5, domain x ≥ 2.<br>
+                    Ubah ke kuadrat sempurna: y = (x - 2)² + 1.<br>
+                    Tukar x dan y, selesaikan: <strong>f⁻¹(x) = 2 + √(x - 1)</strong>.
+                </div>
+
+                <h3>Sifat Grafik Invers</h3>
+                <p>Grafik f⁻¹ adalah cermin dari grafik f terhadap garis y = x.</p>
+
+                <!-- ANIMASI 5: PENCERMINAN TERHADAP y = x -->
+                <div class="visual-box">
+                    <svg viewBox="0 0 200 200" style="width:100%; max-width:250px;">
+                        <!-- Garis y = x -->
+                        <line x1="10" y1="190" x2="190" y2="10" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5" />
+                        <!-- Grafik f(x) -->
+                        <path d="M 20 170 Q 80 170 170 40" stroke="var(--primary)" stroke-width="3" fill="none" />
+                        <!-- Grafik f⁻¹(x) Animasi Tergambar -->
+                        <path class="inverse-line" d="M 30 180 Q 30 120 160 30" />
+                        
+                        <text x="140" y="30" font-size="12" fill="var(--primary)" font-weight="bold">f(x)</text>
+                        <text x="40" y="160" font-size="12" fill="var(--success)" font-weight="bold">f⁻¹(x)</text>
+                        <text x="150" y="20" font-size="12" fill="#94A3B8">y = x</text>
+                    </svg>
+                    <p>Animasi: Grafik biru (f) dicerminkan terhadap garis putus-putus (y=x) membentuk grafik hijau (f⁻¹).</p>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+
+    <!-- BAGIAN KUIS -->
+    <div style="text-align: center;">
+        <h2 class="section-title">📝 Kuis Interaktif (30 Soal)</h2>
+    </div>
+    <div id="quiz-wrapper"></div>
+    <div class="score-board" id="score-board">🎉 Skor Anda: <span id="final-score">0</span> / 30</div>
+</div>
+
+<script>
+    // Data Kuis (Sama seperti sebelumnya)
+    const quizData = [
+        { q: "1. Grafik f(x) = 2x² - 4x + 5 terbuka ke...", options: ["Atas karena a > 0", "Bawah karena a < 0", "Atas karena c > 0", "Bawah karena D < 0"], answer: 0, explain: "Nilai a = 2 (positif), maka terbuka ke atas." },
+        { q: "2. Titik puncak f(x) = x² - 6x + 8 adalah...", options: ["(3, -1)", "(3, 1)", "(-3, -1)", "(-3, 1)"], answer: 0, explain: "xₚ = 3, yₚ = 9 - 18 + 8 = -1." },
+        { q: "3. Sumbu simetri f(x) = 2x² + 8x - 3 adalah...", options: ["x = -2", "x = 2", "x = -4", "x = 4"], answer: 0, explain: "x = -8 / 4 = -2." },
+        { q: "4. Jika f(x) = x² + bx + 9 menyinggung sumbu X, nilai b...", options: ["6", "9", "3", "12"], answer: 0, explain: "D = 0 -> b² - 36 = 0 -> b = 6." },
+        { q: "5. Titik potong sumbu Y dari f(x) = x² - 4x + 3...", options: ["(0, 3)", "(0, -3)", "(0, 4)", "(0, -4)"], answer: 0, explain: "Substitusi x=0 -> f(0) = 3." },
+        { q: "6. Diskriminan dari 2x² - 3x + 5 = 0...", options: ["-31", "31", "-41", "41"], answer: 0, explain: "D = 9 - 40 = -31." },
+        { q: "7. Fungsi kuadrat melalui (2,0), (-3,0), (0,6)...", options: ["f(x) = -x² - x + 6", "f(x) = x² + x - 6", "f(x) = -x² + x + 6", "f(x) = x² - x - 6"], answer: 0, explain: "f(x) = a(x-2)(x+3). Substitusi (0,6) -> a = -1." },
+        { q: "8. Sumbu simetri f(x) = 3x² - 12x + 7...", options: ["x = 2", "x = -2", "x = 4", "x = -4"], answer: 0, explain: "x = 12/6 = 2." },
+        { q: "9. Nilai minimum f(x) = x² - 2x + 4...", options: ["3", "4", "1", "-3"], answer: 0, explain: "xₚ = 1, yₚ = 1 - 2 + 4 = 3." },
+        { q: "10. Grafik y = x² - 4x + 4 memotong sumbu X di...", options: ["Satu titik (2,0)", "Dua titik", "Tidak memotong", "Tiga titik"], answer: 0, explain: "D = 0, menyinggung di x = 2." },
+        { q: "11. Nilai maksimum f(x) = -x² + 4x - 3...", options: ["1", "-1", "3", "-3"], answer: 0, explain: "xₚ = 2, yₚ = 1." },
+        { q: "12. Puncak f(x) = x² + px + q di (2, -1), nilai p dan q...", options: ["p = -4, q = 3", "p = 4, q = 3", "p = -4, q = -3", "p = 4, q = -3"], answer: 0, explain: "p = -4, q = 3." },
+        { q: "13. Grafik f(x) = 2x² + 3x - 5 memotong sumbu X di...", options: ["(1,0) dan (-2.5, 0)", "(-1,0) dan (2.5, 0)", "(1,0) dan (2.5, 0)", "(-1,0) dan (-2.5, 0)"], answer: 0, explain: "Faktorkan: (2x+5)(x-1)." },
+        { q: "14. Tinggi maksimum bola h(t) = -5t² + 20t...", options: ["20 meter", "40 meter", "10 meter", "15 meter"], answer: 0, explain: "t = 2, h(2) = 20." },
+        { q: "15. f(x) = ax² + bx + c selalu positif jika...", options: ["a > 0 dan D < 0", "a < 0 dan D < 0", "a > 0 dan D > 0", "a < 0 dan D > 0"], answer: 0, explain: "Buka ke atas dan tidak memotong sumbu X." },
+        { q: "16. Invers f(x) = 4x - 8...", options: ["(x + 8) / 4", "(x - 8) / 4", "4x + 8", "1 / (4x - 8)"], answer: 0, explain: "x = (y+8)/4." },
+        { q: "17. f(x) = 2x + 5, nilai f⁻¹(3)...", options: ["-1", "1", "11", "4"], answer: 0, explain: "2a + 5 = 3 -> a = -1." },
+        { q: "18. Invers f(x) = x² + 1 (x ≥ 0)...", options: ["√(x - 1)", "√(x + 1)", "x² - 1", "x² + 1"], answer: 0, explain: "x = √(y-1)." },
+        { q: "19. Invers f(x) = (3x - 1) / (x + 2)...", options: ["(-2x - 1) / (x - 3)", "(2x + 1) / (x - 3)", "(x + 2) / (3x - 1)", "(3x + 1) / (x - 2)"], answer: 0, explain: "x(y-3) = -2y-1." },
+        { q: "20. Invers f(x) = 5 - 2x...", options: ["(5 - x) / 2", "(x - 5) / 2", "(x + 5) / 2", "(5 + x) / 2"], answer: 0, explain: "2x = 5 - y." },
+        { q: "21. Invers f(x) = x³...", options: ["∛x", "x³", "1/x³", "x⁻³"], answer: 0, explain: "Akar pangkat tiga." },
+        { q: "22. f(x)=2x+1, g(x)=3x-4, (f ∘ g)⁻¹...", options: ["(x + 7) / 6", "(x - 7) / 6", "(x + 1) / 6", "(x - 1) / 6"], answer: 0, explain: "6x-7, invers (x+7)/6." },
+        { q: "23. Sifat invers...", options: ["(f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹", "(f ∘ g)⁻¹ = f⁻¹ ∘ g⁻¹", "(f ∘ g)⁻¹ = f ∘ g⁻¹", "(f ∘ g)⁻¹ = f⁻¹ ∘ g"], answer: 0, explain: "Urutan dibalik." },
+        { q: "24. Grafik f dan f⁻¹ simetris terhadap...", options: ["y = x", "y = -x", "Sumbu X", "Sumbu Y"], answer: 0, explain: "Pencerminan y = x." },
+        { q: "25. f(x) = 2x - 3, (f⁻¹ ∘ f)(5)...", options: ["5", "7", "3", "2"], answer: 0, explain: "Identitas, hasilnya 5." },
+        { q: "26. Invers f(x) = x² - 4x + 5 (x ≥ 2)...", options: ["2 + √(x - 1)", "2 - √(x - 1)", "-2 + √(x + 1)", "√(x - 5)"], answer: 0, explain: "x = 2 + √(y-1)." },
+        { q: "27. f(x) = (x - 2) / 3, f⁻¹(-1)...", options: ["-1", "1", "5", "-5"], answer: 0, explain: "(x-2)/3 = -1 -> x = -1." },
+        { q: "28. f(x)=2x, g(x)=x+3, (g ∘ f)⁻¹(x)...", options: ["(x - 3) / 2", "(x + 3) / 2", "2x - 3", "2x + 3"], answer: 0, explain: "2x+3, invers (x-3)/2." },
+        { q: "29. f(x)=3x+p, f⁻¹(2)=-4, nilai p...", options: ["14", "-14", "10", "-10"], answer: 0, explain: "f(-4)=2 -> -12+p=2 -> p=14." },
+        { q: "30. Syarat fungsi punya invers...", options: ["Bijektif", "Selalu positif", "Fungsi kuadrat", "Memotong sumbu X dan Y"], answer: 0, explain: "Harus bijektif." }
+    ];
+
+    const quizWrapper = document.getElementById('quiz-wrapper');
+    let score = 0;
+    let answeredCount = 0;
+
+    function toggleMateri(element) {
+        const section = element.parentElement;
+        section.classList.toggle('active');
+        
+        // Memicu animasi ulang SVG saat dibuka
+        if(section.classList.contains('active')) {
+            const paths = section.querySelectorAll('.parabola-path, .inverse-line');
+            paths.forEach(p => {
+                p.style.animation = 'none';
+                p.offsetHeight; /* trigger reflow */
+                p.style.animation = null; 
+            });
+        }
+    }
+
+    function generateQuiz() {
+        quizData.forEach((item, index) => {
+            const quizDiv = document.createElement('div');
+            quizDiv.classList.add('quiz-container');
+            
+            const qElement = document.createElement('div');
+            qElement.classList.add('question');
+            qElement.innerText = item.q;
+            quizDiv.appendChild(qElement);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.classList.add('options');
+            
+            item.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.classList.add('option-btn');
+                btn.innerText = String.fromCharCode(65 + optIndex) + ". " + opt;
+                
+                btn.addEventListener('click', () => {
+                    if (optionsDiv.classList.contains('answered')) return;
+                    optionsDiv.classList.add('answered');
+                    
+                    const allBtns = optionsDiv.querySelectorAll('.option-btn');
+                    allBtns.forEach(b => b.disabled = true);
+
+                    if (optIndex === item.answer) {
+                        btn.classList.add('correct');
+                        score++;
+                    } else {
+                        btn.classList.add('wrong');
+                        allBtns[item.answer].classList.add('correct');
+                    }
+
+                    explainDiv.style.display = 'block';
+                    answeredCount++;
+
+                    if (answeredCount === quizData.length) {
+                        document.getElementById('score-board').style.display = 'block';
+                        document.getElementById('final-score').innerText = score;
+                    }
+                });
+                optionsDiv.appendChild(btn);
+            });
+            quizDiv.appendChild(optionsDiv);
+
+            const explainDiv = document.createElement('div');
+            explainDiv.classList.add('explanation');
+            explainDiv.innerHTML = `<strong>Pembahasan:</strong> ${item.explain}`;
+            quizDiv.appendChild(explainDiv);
+            quizWrapper.appendChild(quizDiv);
+        });
+    }
+
+    window.onload = generateQuiz;
+</script>
+
+</body>
+</html>
