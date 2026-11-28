@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modul Interaktif: Fungsi Kuadrat & Invers</title>
+    <title>Modul Lengkap: Fungsi Kuadrat & Invers Kelas 11</title>
     <style>
         :root {
             --primary: #4F46E5;
@@ -35,7 +35,7 @@
             display: inline-block; padding-bottom: 5px;
         }
 
-        /* --- MATERI DETAIL (ACCORDION) --- */
+        /* --- STYLING MATERI DETAIL (ACCORDION) --- */
         .materi-section {
             background: var(--card-bg); border-radius: 12px;
             box-shadow: 0 2px 15px rgba(0,0,0,0.05); margin-bottom: 15px;
@@ -58,12 +58,15 @@
         }
 
         .materi-section.active .materi-content {
-            padding: 20px; max-height: 4000px; border-top: 1px solid var(--border);
+            padding: 20px; max-height: 7000px; border-top: 1px solid var(--border);
         }
 
-        .materi-content h3 { margin: 20px 0 10px; color: #374151; }
-        .materi-content p { margin-bottom: 12px; text-align: justify;}
+        /* Teks Materi */
+        .materi-content h3 { margin: 25px 0 10px; color: #374151; border-bottom: 2px solid #E5E7EB; padding-bottom: 5px; }
+        .materi-content h4 { margin: 15px 0 5px; color: #4B5563; }
+        .materi-content p { margin-bottom: 12px; text-align: justify; }
         .materi-content ul, .materi-content ol { margin-left: 25px; margin-bottom: 15px; }
+        .materi-content li { margin-bottom: 8px; }
         
         .rumus-box {
             background: #F0FDF4; border-left: 5px solid var(--success);
@@ -72,8 +75,10 @@
         }
 
         .contoh-box { background: #FFFBEB; border-left: 5px solid #F59E0B; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .contoh-box strong { color: #D97706; }
+        .info-box { background: #EFF6FF; border-left: 5px solid #3B82F6; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
 
-        /* --- VISUALISASI SVG & ANIMASI --- */
+        /* --- VISUALISASI SVG --- */
         .visual-box {
             display: flex; flex-direction: column; align-items: center;
             background: #F8FAFC; border: 1px dashed #CBD5E1;
@@ -81,30 +86,14 @@
         }
         .visual-box p { font-size: 0.85em; color: #64748B; margin-top: 10px; text-align: center; font-style: italic; }
 
-        /* Animasi Parabola Draw */
-        .parabola-path {
-            stroke: var(--primary); stroke-width: 4; fill: none;
-            stroke-dasharray: 1000; stroke-dashoffset: 1000;
-            animation: drawCurve 2s ease-in-out forwards;
-        }
+        /* Animasi */
+        .parabola-path { stroke: var(--primary); stroke-width: 4; fill: none; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawCurve 2s ease-in-out forwards; }
         @keyframes drawCurve { to { stroke-dashoffset: 0; } }
-
-        /* Animasi Garis Horizontal Uji Invers */
-        .test-line {
-            stroke: var(--error); stroke-width: 2; stroke-dasharray: 5;
-            animation: moveLine 3s infinite alternate ease-in-out;
-        }
-        @keyframes moveLine {
-            0% { transform: translateY(130px); }
-            100% { transform: translateY(40px); }
-        }
-
-        /* Animasi Pencerminan y = x */
-        .inverse-line {
-            stroke: var(--success); stroke-width: 3; fill: none;
-            stroke-dasharray: 1000; stroke-dashoffset: 1000;
-            animation: drawCurve 2.5s ease-in-out forwards;
-        }
+        
+        .test-line { stroke: var(--error); stroke-width: 2; stroke-dasharray: 5; animation: moveLine 3s infinite alternate ease-in-out; }
+        @keyframes moveLine { 0% { transform: translateY(130px); } 100% { transform: translateY(40px); } }
+        
+        .inverse-line { stroke: var(--success); stroke-width: 3; fill: none; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawCurve 2.5s ease-in-out forwards; }
 
         /* --- KUIS --- */
         .quiz-container { background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid var(--border); }
@@ -126,7 +115,7 @@
 <div class="container">
     <header>
         <h1>Modul Matematika Kelas 11</h1>
-        <p>Fungsi Kuadrat & Fungsi Invers (Dilengkapi Visualisasi)</p>
+        <p>Fungsi Kuadrat & Fungsi Invers (Teori Lengkap & Visualisasi)</p>
     </header>
 
     <div style="text-align: center;">
@@ -138,13 +127,21 @@
         
         <!-- MATERI 1 -->
         <div class="materi-section">
-            <div class="materi-header" onclick="toggleMateri(this)">1. Konsep Dasar & Karakteristik Fungsi Kuadrat</div>
+            <div class="materi-header" onclick="toggleMateri(this)">1. Konsep Dasar, Karakteristik & Grafik Fungsi Kuadrat</div>
             <div class="materi-content">
-                <p>Fungsi kuadrat adalah fungsi dengan bentuk umum:</p>
+                <p>Fungsi kuadrat adalah fungsi polinomial berderajat dua dengan bentuk umum:</p>
                 <div class="rumus-box">f(x) = ax² + bx + c (dengan a ≠ 0)</div>
-                <p>Grafiknya berbentuk kurva melengkung yang disebut <strong>Parabola</strong>.</p>
+                <p>Grafik fungsi kuadrat berbentuk kurva melengkung yang disebut <strong>Parabola</strong>. Huruf a, b, dan c disebut koefisien, di mana c adalah konstanta.</p>
                 
-                <!-- ANIMASI 1: KURVA PARABOLA -->
+                <h3>1.1 Karakteristik Grafik (Parabola):</h3>
+                <ul>
+                    <li><strong>Nilai 'a' menentukan arah bukaan:</strong>
+                        <br>Jika <strong>a > 0</strong> (positif), parabola terbuka ke atas (seperti mangkuk) dan memiliki <strong>titik minimum</strong> (nilai terendah).
+                        <br>Jika <strong>a < 0</strong> (negatif), parabola terbuka ke bawah (seperti topi) dan memiliki <strong>titik maksimum</strong> (nilai tertinggi).
+                    </li>
+                    <li><strong>Nilai 'c' menentukan titik potong sumbu Y:</strong> Grafik selalu memotong sumbu Y di titik (0, c).</li>
+                </ul>
+
                 <div class="visual-box">
                     <svg viewBox="0 0 200 200" style="width:100%; max-width:250px; height:auto;">
                         <line x1="10" y1="100" x2="190" y2="100" stroke="#94A3B8" stroke-width="2" />
@@ -156,24 +153,35 @@
                     <p>Animasi: Proses terbentuknya kurva parabola.</p>
                 </div>
 
-                <h3>Karakteristik:</h3>
-                <ul>
-                    <li>Jika <strong>a > 0</strong>, parabola terbuka ke atas (punya nilai minimum).</li>
-                    <li>Jika <strong>a < 0</strong>, parabola terbuka ke bawah (punya nilai maksimum).</li>
-                    <li>Grafik memotong sumbu Y di titik (0, c).</li>
-                </ul>
-                <div class="rumus-box">Titik Puncak (xₚ, yₚ) = (-b/2a, -(b²-4ac)/4a)</div>
+                <h3>1.2 Titik Puncak (Vertex) dan Sumbu Simetri</h3>
+                <p>Titik puncak adalah titik balik parabola. Sumbu simetri adalah garis vertikal yang membagi parabola menjadi dua bagian yang simetris (kiri dan kanan).</p>
+                <div class="rumus-box">
+                    Sumbu Simetri (xₚ) = -b / 2a<br>
+                    Nilai Maks/Min (yₚ) = -(b² - 4ac) / 4a
+                </div>
+
+                <h3>1.3 Melengkapi Kuadrat Sempurna</h3>
+                <p>Selain menggunakan rumus, titik puncak juga bisa dicari dengan mengubah bentuk f(x) = ax² + bx + c menjadi bentuk f(x) = a(x - p)² + q, di mana (p, q) adalah titik puncak.</p>
+                <div class="contoh-box">
+                    <strong>Contoh:</strong> Ubah f(x) = x² - 6x + 5 ke bentuk kuadrat sempurna.<br>
+                    <em>Langkah:</em><br>
+                    f(x) = (x² - 6x) + 5<br>
+                    f(x) = (x² - 6x + 9 - 9) + 5  <em>(tambahkan (b/2)² = (-3)² = 9)</em><br>
+                    f(x) = (x - 3)² - 9 + 5<br>
+                    f(x) = (x - 3)² - 4<br>
+                    Jadi, titik puncaknya adalah (3, -4).
+                </div>
             </div>
         </div>
 
         <!-- MATERI 2 -->
         <div class="materi-section">
-            <div class="materi-header" onclick="toggleMateri(this)">2. Diskriminan (D) & Hubungannya dengan Sumbu X</div>
+            <div class="materi-header" onclick="toggleMateri(this)">2. Diskriminan (D), Rumus ABC, & Sifat Akar-akar Persamaan</div>
             <div class="materi-content">
-                <p>Diskriminan menentukan posisi grafik terhadap sumbu X.</p>
+                <p>Diskriminan adalah nilai yang menentukan sifat akar-akar persamaan kuadrat, yang secara visual menentukan posisi grafik terhadap sumbu X.</p>
                 <div class="rumus-box">D = b² - 4ac</div>
                 
-                <!-- ANIMASI 2: 3 KONDISI DISKRIMINAN -->
+                <h3>2.1 Tiga Kondisi Diskriminan (Visualisasi):</h3>
                 <div class="visual-box" style="flex-direction: row; flex-wrap: wrap; justify-content: space-around;">
                     <div style="text-align: center;">
                         <svg viewBox="0 0 100 100" style="width:100px; height:100px;">
@@ -200,34 +208,83 @@
                         <p><strong>D < 0</strong><br>Tidak Memotong</p>
                     </div>
                 </div>
+
+                <h3>2.2 Rumus ABC (Rumus Kuadratik)</h3>
+                <p>Rumus ABC adalah "senjata pamungkas" untuk mencari akar-akar persamaan kuadrat (x₁ dan x₂) jika persamaan tersebut <strong>tidak bisa difaktorkan</strong> dengan mudah.</p>
+                <div class="rumus-box" style="text-align: center; font-size: 1.3em;">
+                    x₁,₂ = (-b ± √D) / 2a
+                </div>
+                <p>Di mana D adalah Diskriminan (b² - 4ac). Tanda ± berarti ada dua kemungkinan hitungan: satu menggunakan tambah (+), satu menggunakan kurang (-).</p>
+                
+                <div class="contoh-box">
+                    <strong>Contoh:</strong> Tentukan akar-akar dari x² - 2x - 8 = 0 menggunakan Rumus ABC.<br><br>
+                    <em>Langkah:</em><br>
+                    Diketahui: a = 1, b = -2, c = -8.<br>
+                    1. Hitung Diskriminan: D = b² - 4ac = (-2)² - 4(1)(-8) = 4 + 32 = 36.<br>
+                    2. Masukkan ke rumus ABC:<br>
+                    x = (-b ± √D) / 2a<br>
+                    x = (-(-2) ± √36) / 2(1)<br>
+                    x = (2 ± 6) / 2<br>
+                    3. Cari x₁ dan x₂:<br>
+                    x₁ = (2 + 6) / 2 = 8/2 = 4<br>
+                    x₂ = (2 - 6) / 2 = -4/2 = -2<br>
+                    Jadi, akar-akarnya adalah x₁ = 4 dan x₂ = -2.
+                </div>
+
+                <h3>2.3 Sifat Akar-akar (Rumus Vieta)</h3>
+                <p>Jika x₁ dan x₂ adalah akar-akar dari persamaan kuadrat ax² + bx + c = 0, maka berlaku:</p>
+                <div class="rumus-box">
+                    x₁ + x₂ = -b / a<br>
+                    x₁ · x₂ = c / a
+                </div>
+                <p>Rumus ini sangat berguna untuk menyelesaikan soal tanpa harus mencari nilai x₁ dan x₂ secara manual.</p>
+                
+                <h4>Aplikasi Rumus Vieta:</h4>
+                <ul>
+                    <li>x₁² + x₂² = (x₁ + x₂)² - 2(x₁ · x₂)</li>
+                    <li>1/x₁ + 1/x₂ = (x₁ + x₂) / (x₁ · x₂)</li>
+                    <li>(x₁ - x₂)² = (x₁ + x₂)² - 4(x₁ · x₂)</li>
+                </ul>
+
+                <h3>2.4 Fungsi Kuadrat Definit</h3>
+                <p>Fungsi kuadrat f(x) = ax² + bx + c disebut <strong>definit</strong> jika grafiknya tidak pernah memotong sumbu X (selalu di atas atau selalu di bawah).</p>
+                <ul>
+                    <li><strong>Definit Positif:</strong> Selalu bernilai positif untuk semua x. Syarat: <strong>a > 0 dan D < 0</strong>.</li>
+                    <li><strong>Definit Negatif:</strong> Selalu bernilai negatif untuk semua x. Syarat: <strong>a < 0 dan D < 0</strong>.</li>
+                </ul>
             </div>
         </div>
 
         <!-- MATERI 3 -->
         <div class="materi-section">
-            <div class="materi-header" onclick="toggleMateri(this)">3. Cara Menyusun Fungsi Kuadrat</div>
+            <div class="materi-header" onclick="toggleMateri(this)">3. Cara Menyusun Fungsi Kuadrat & Aplikasinya</div>
             <div class="materi-content">
+                <p>Soal ujian sering meminta kita mencari rumus fungsi kuadrat jika diketahui beberapa titik. Ada 3 rumus praktis:</p>
+                
                 <h3>A. Diketahui Titik Puncak (p, q)</h3>
                 <div class="rumus-box">f(x) = a(x - p)² + q</div>
-                
-                <!-- ANIMASI 3: VISUALISASI TITIK PUNCAK -->
-                <div class="visual-box">
-                    <svg viewBox="0 0 200 150" style="width:100%; max-width:250px;">
-                        <line x1="10" y1="120" x2="190" y2="120" stroke="#94A3B8" stroke-width="2" />
-                        <line x1="100" y1="10" x2="100" y2="140" stroke="#94A3B8" stroke-width="2" />
-                        <path class="parabola-path" d="M 30 20 Q 100 150 170 20" />
-                        <line x1="100" y1="85" x2="100" y2="120" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3"/>
-                        <line x1="10" y1="85" x2="100" y2="85" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3"/>
-                        <circle cx="100" cy="85" r="5" fill="var(--error)" />
-                        <text x="105" y="80" font-size="12" font-weight="bold" fill="var(--error)">(p,q)</text>
-                    </svg>
-                    <p>Rumus ini digunakan jika diketahui koordinat puncak (p,q) dan satu titik lain untuk mencari nilai 'a'.</p>
-                </div>
+                <p>Langkah: Substitusi titik puncak ke rumus, lalu gunakan satu titik lain yang diketahui untuk mencari nilai 'a'.</p>
 
-                <h3>B. Diketahui Titik Potong Sumbu X</h3>
+                <h3>B. Diketahui Titik Potong Sumbu X (x₁, 0) dan (x₂, 0)</h3>
                 <div class="rumus-box">f(x) = a(x - x₁)(x - x₂)</div>
+                <p>Langkah: Substitusi x₁ dan x₂, lalu gunakan satu titik lain (biasanya titik potong sumbu Y) untuk mencari 'a'.</p>
+
                 <h3>C. Diketahui Tiga Titik Sembarang</h3>
-                <p>Gunakan bentuk umum f(x) = ax² + bx + c, lalu selesaikan dengan SPLTV.</p>
+                <p>Gunakan bentuk umum f(x) = ax² + bx + c. Substitusi ketiga titik tersebut ke dalam persamaan sehingga membentuk sistem persamaan linear tiga variabel (SPLTV). Lakukan eliminasi dan substitusi untuk mencari a, b, dan c.</p>
+
+                <h3>D. Aplikasi Fungsi Kuadrat di Kehidupan Nyata</h3>
+                <div class="contoh-box">
+                    <strong>Contoh Soal Fisika:</strong> Sebuah bola dilempar ke atas dengan persamaan tinggi h(t) = -5t² + 20t (h dalam meter, t dalam detik). Tentukan tinggi maksimum bola!<br><br>
+                    <em>Penyelesaian:</em><br>
+                    Waktu untuk mencapai tinggi maksimum (tₚ) = -b/2a = -20 / 2(-5) = 2 detik.<br>
+                    Tinggi maksimum (h maks) = h(2) = -5(2)² + 20(2) = -20 + 40 = 20 meter.
+                </div>
+                <div class="contoh-box">
+                    <strong>Contoh Soal Ekonomi:</strong> Harga jual barang dinyatakan dengan P = 100 - 2x, dan total pendapatan R = x·P = 100x - 2x². Berapa x yang menghasilkan pendapatan maksimum?<br><br>
+                    <em>Penyelesaian:</em><br>
+                    xₚ = -b/2a = -100 / 2(-2) = 25.<br>
+                    Jadi, pendapatan maksimum tercapai saat x = 25.
+                </div>
             </div>
         </div>
 
@@ -235,12 +292,16 @@
         <div class="materi-section">
             <div class="materi-header" onclick="toggleMateri(this)">4. Konsep Dasar Fungsi Invers & Uji Garis Horizontal</div>
             <div class="materi-content">
-                <p>Fungsi invers f⁻¹(x) membalikkan pemetaan fungsi asli. Syaratnya fungsi harus <strong>bijektif (satu-satu)</strong>.</p>
+                <p>Fungsi invers f⁻¹(x) adalah fungsi yang membalikkan pemetaan fungsi asli f(x). Jika fungsi f memetakan x ke y (f: x → y), maka inversnya memetakan y ke x (f⁻¹: y → x).</p>
                 
-                <h3>Mengapa Fungsi Kuadrat Tidak Punya Invers?</h3>
-                <p>Karena jika kita tarik garis horizontal, garis tersebut akan memotong kurva di <strong>dua titik</strong>. Artinya, satu nilai y berasal dari dua nilai x (tidak satu-satu).</p>
+                <h3>4.1 Syarat Fungsi Memiliki Invers</h3>
+                <p>Sebuah fungsi hanya memiliki fungsi invers jika fungsi tersebut bersifat <strong>Bijektif (Korespondensi Satu-satu)</strong>. Artinya, setiap anggota domain dipasangkan tepat dengan satu anggota kodomain, dan sebaliknya.</p>
+                
+                <div class="info-box">
+                    <strong>Uji Garis Horizontal:</strong> Bayangkan Anda menarik garis horizontal melintasi grafik. Jika garis tersebut memotong grafik di <strong>lebih dari satu titik</strong>, maka fungsi tersebut <strong>tidak memiliki invers</strong>.<br><br>
+                    <em>Kasus Fungsi Kuadrat:</em> Parabola berbentuk U. Garis horizontal akan memotongnya di dua titik (kecuali di puncak). Maka, fungsi kuadrat <strong>tidak punya invers</strong> secara keseluruhan.
+                </div>
 
-                <!-- ANIMASI 4: UJI GARIS HORIZONTAL -->
                 <div class="visual-box">
                     <svg viewBox="0 0 200 200" style="width:100%; max-width:250px;">
                         <line x1="10" y1="100" x2="190" y2="100" stroke="#94A3B8" stroke-width="2" />
@@ -254,33 +315,59 @@
                     </svg>
                     <p>Animasi: Garis merah bergerak naik-turun. Setiap kali menyentuh kurva, ia memotong di 2 titik sekaligus.</p>
                 </div>
+
+                <h3>4.2 Langkah Mencari Invers (Metode Tukar)</h3>
+                <ol>
+                    <li>Ubah f(x) menjadi y.</li>
+                    <li>Tukar posisi x dan y (x menjadi y, y menjadi x).</li>
+                    <li>Selesaikan persamaan untuk mencari y (pindahkan semua variabel selain y ke ruas kiri/kanan).</li>
+                    <li>Ganti y dengan f⁻¹(x).</li>
+                </ol>
             </div>
         </div>
 
         <!-- MATERI 5 -->
         <div class="materi-section">
-            <div class="materi-header" onclick="toggleMateri(this)">5. Invers Fungsi Kuadrat (Domain Terbatas) & Pencerminan</div>
+            <div class="materi-header" onclick="toggleMateri(this)">5. Invers Fungsi Kuadrat (Domain Terbatas) & Fungsi Pecahan</div>
             <div class="materi-content">
-                <p>Agar fungsi kuadrat punya invers, domainnya harus dibatasi (misal x ≥ xₚ).</p>
+                <p>Agar fungsi kuadrat punya invers, kita harus <strong>membatasi domainnya</strong> (misal x ≥ 0, atau x ≥ xₚ) agar grafiknya hanya setengah parabola saja (lulus uji garis horizontal).</p>
+                
+                <h3>5.1 Mencari Invers Fungsi Kuadrat</h3>
                 <div class="contoh-box">
-                    <strong>Contoh:</strong> f(x) = x² - 4x + 5, domain x ≥ 2.<br>
-                    Ubah ke kuadrat sempurna: y = (x - 2)² + 1.<br>
-                    Tukar x dan y, selesaikan: <strong>f⁻¹(x) = 2 + √(x - 1)</strong>.
+                    <strong>Contoh:</strong> Tentukan invers dari f(x) = x² - 4x + 5 dengan domain x ≥ 2.<br><br>
+                    <em>Penyelesaian:</em><br>
+                    1. Ubah ke kuadrat sempurna: y = (x - 2)² + 1<br>
+                    2. Tukar x dan y: x = (y - 2)² + 1<br>
+                    3. Selesaikan untuk y: <br>
+                       x - 1 = (y - 2)²<br>
+                       y - 2 = ±√(x - 1)<br>
+                    4. <strong>Tentukan tanda:</strong> Karena domain awal x ≥ 2, maka nilai (y - 2) harus positif. Jadi kita ambil yang positif:<br>
+                       y = 2 + √(x - 1)<br>
+                    Jadi, f⁻¹(x) = 2 + √(x - 1).
                 </div>
 
-                <h3>Sifat Grafik Invers</h3>
-                <p>Grafik f⁻¹ adalah cermin dari grafik f terhadap garis y = x.</p>
+                <h3>5.2 Invers Fungsi Rasional (Pecahan)</h3>
+                <p>Fungsi rasional berbentuk f(x) = (ax + b) / (cx + d). Untuk mencari inversnya, lakukan perkalian silang.</p>
+                <div class="contoh-box">
+                    <strong>Contoh:</strong> f(x) = (2x + 3) / (x - 4)<br><br>
+                    <em>Penyelesaian:</em><br>
+                    y = (2x + 3) / (x - 4)<br>
+                    y(x - 4) = 2x + 3<br>
+                    xy - 4y = 2x + 3<br>
+                    <em>Kumpulkan semua x di kiri:</em><br>
+                    xy - 2x = 4y + 3<br>
+                    x(y - 2) = 4y + 3<br>
+                    x = (4y + 3) / (y - 2)<br>
+                    Jadi, f⁻¹(x) = (4x + 3) / (x - 2).
+                </div>
 
-                <!-- ANIMASI 5: PENCERMINAN TERHADAP y = x -->
+                <h3>5.3 Sifat Grafik Invers & Pencerminan</h3>
+                <p>Grafik f⁻¹ adalah cermin dari grafik f terhadap garis y = x.</p>
                 <div class="visual-box">
                     <svg viewBox="0 0 200 200" style="width:100%; max-width:250px;">
-                        <!-- Garis y = x -->
                         <line x1="10" y1="190" x2="190" y2="10" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5" />
-                        <!-- Grafik f(x) -->
                         <path d="M 20 170 Q 80 170 170 40" stroke="var(--primary)" stroke-width="3" fill="none" />
-                        <!-- Grafik f⁻¹(x) Animasi Tergambar -->
                         <path class="inverse-line" d="M 30 180 Q 30 120 160 30" />
-                        
                         <text x="140" y="30" font-size="12" fill="var(--primary)" font-weight="bold">f(x)</text>
                         <text x="40" y="160" font-size="12" fill="var(--success)" font-weight="bold">f⁻¹(x)</text>
                         <text x="150" y="20" font-size="12" fill="#94A3B8">y = x</text>
@@ -290,54 +377,98 @@
             </div>
         </div>
 
+        <!-- MATERI 6 -->
+        <div class="materi-section">
+            <div class="materi-header" onclick="toggleMateri(this)">6. Fungsi Komposisi & Invers (Sifat dan Aplikasi)</div>
+            <div class="materi-content">
+                <p>Fungsi komposisi (f ∘ g)(x) berarti kita memasukkan fungsi g ke dalam fungsi f, yaitu f(g(x)).</p>
+                
+                <h3>6.1 Sifat-Sifat Penting Fungsi Invers:</h3>
+                <ul>
+                    <li>(f⁻¹)⁻¹ = f (Invers dari invers mengembalikan fungsi asli).</li>
+                    <li>(f ∘ g)⁻¹(x) = (g⁻¹ ∘ f⁻¹)(x). <strong>(Perhatikan: urutannya terbalik!)</strong></li>
+                    <li>(g ∘ f)⁻¹(x) = (f⁻¹ ∘ g⁻¹)(x).</li>
+                    <li>(f⁻¹ ∘ f)(x) = x dan (f ∘ f⁻¹)(x) = x (Sifat identitas).</li>
+                </ul>
+
+                <h3>6.2 Mencari Invers dari Fungsi Komposisi</h3>
+                <div class="contoh-box">
+                    <strong>Contoh:</strong> Diketahui f(x) = 2x + 1 dan g(x) = 3x - 4. Tentukan (f ∘ g)⁻¹(x).<br><br>
+                    <em>Cara 1 (Cari komposisi dulu):</em><br>
+                    (f ∘ g)(x) = f(g(x)) = f(3x - 4) = 2(3x - 4) + 1 = 6x - 7.<br>
+                    Invers: y = 6x - 7 -> x = (y + 7)/6.<br>
+                    Jadi, (f ∘ g)⁻¹(x) = (x + 7)/6.<br><br>
+                    <em>Cara 2 (Pakai sifat):</em><br>
+                    f⁻¹(x) = (x - 1)/2, g⁻¹(x) = (x + 4)/3.<br>
+                    (f ∘ g)⁻¹(x) = (g⁻¹ ∘ f⁻¹)(x) = g⁻¹(f⁻¹(x)) = g⁻¹((x-1)/2) = ((x-1)/2 + 4)/3 = ((x-1+8)/2)/3 = (x+7)/6.<br>
+                    (Hasilnya sama).
+                </div>
+
+                <h3>6.3 Domain dan Range Fungsi Invers</h3>
+                <div class="info-box">
+                    <strong>Aturan Penting:</strong><br>
+                    Domain dari f⁻¹(x) adalah Range (daerah hasil) dari f(x).<br>
+                    Range dari f⁻¹(x) adalah Domain dari f(x).
+                </div>
+                <p>Contoh: Jika f(x) = x² dengan domain x ≥ 0, maka range f adalah y ≥ 0. Maka, domain f⁻¹ adalah x ≥ 0 dan range f⁻¹ adalah y ≥ 0.</p>
+            </div>
+        </div>
+
     </div> 
 
     <!-- BAGIAN KUIS -->
     <div style="text-align: center;">
-        <h2 class="section-title">📝 Kuis Interaktif (30 Soal)</h2>
+        <h2 class="section-title">📝 Kuis Interaktif (32 Soal)</h2>
+        <p style="margin-bottom: 20px; color: #555;">Pilih jawaban yang paling tepat. Pembahasan akan muncul setelah Anda menjawab.</p>
     </div>
     <div id="quiz-wrapper"></div>
-    <div class="score-board" id="score-board">🎉 Skor Anda: <span id="final-score">0</span> / 30</div>
+    <div class="score-board" id="score-board">🎉 Skor Anda: <span id="final-score">0</span> / 32</div>
 </div>
 
 <script>
-    // Data Kuis (Sama seperti sebelumnya)
+    // Data 32 Soal Pilihan Ganda (Ada tambahan soal Rumus ABC & Vieta)
     const quizData = [
+        // --- FUNGSI KUADRAT (1-17) ---
         { q: "1. Grafik f(x) = 2x² - 4x + 5 terbuka ke...", options: ["Atas karena a > 0", "Bawah karena a < 0", "Atas karena c > 0", "Bawah karena D < 0"], answer: 0, explain: "Nilai a = 2 (positif), maka terbuka ke atas." },
         { q: "2. Titik puncak f(x) = x² - 6x + 8 adalah...", options: ["(3, -1)", "(3, 1)", "(-3, -1)", "(-3, 1)"], answer: 0, explain: "xₚ = 3, yₚ = 9 - 18 + 8 = -1." },
         { q: "3. Sumbu simetri f(x) = 2x² + 8x - 3 adalah...", options: ["x = -2", "x = 2", "x = -4", "x = 4"], answer: 0, explain: "x = -8 / 4 = -2." },
         { q: "4. Jika f(x) = x² + bx + 9 menyinggung sumbu X, nilai b...", options: ["6", "9", "3", "12"], answer: 0, explain: "D = 0 -> b² - 36 = 0 -> b = 6." },
         { q: "5. Titik potong sumbu Y dari f(x) = x² - 4x + 3...", options: ["(0, 3)", "(0, -3)", "(0, 4)", "(0, -4)"], answer: 0, explain: "Substitusi x=0 -> f(0) = 3." },
         { q: "6. Diskriminan dari 2x² - 3x + 5 = 0...", options: ["-31", "31", "-41", "41"], answer: 0, explain: "D = 9 - 40 = -31." },
-        { q: "7. Fungsi kuadrat melalui (2,0), (-3,0), (0,6)...", options: ["f(x) = -x² - x + 6", "f(x) = x² + x - 6", "f(x) = -x² + x + 6", "f(x) = x² - x - 6"], answer: 0, explain: "f(x) = a(x-2)(x+3). Substitusi (0,6) -> a = -1." },
-        { q: "8. Sumbu simetri f(x) = 3x² - 12x + 7...", options: ["x = 2", "x = -2", "x = 4", "x = -4"], answer: 0, explain: "x = 12/6 = 2." },
-        { q: "9. Nilai minimum f(x) = x² - 2x + 4...", options: ["3", "4", "1", "-3"], answer: 0, explain: "xₚ = 1, yₚ = 1 - 2 + 4 = 3." },
-        { q: "10. Grafik y = x² - 4x + 4 memotong sumbu X di...", options: ["Satu titik (2,0)", "Dua titik", "Tidak memotong", "Tiga titik"], answer: 0, explain: "D = 0, menyinggung di x = 2." },
-        { q: "11. Nilai maksimum f(x) = -x² + 4x - 3...", options: ["1", "-1", "3", "-3"], answer: 0, explain: "xₚ = 2, yₚ = 1." },
-        { q: "12. Puncak f(x) = x² + px + q di (2, -1), nilai p dan q...", options: ["p = -4, q = 3", "p = 4, q = 3", "p = -4, q = -3", "p = 4, q = -3"], answer: 0, explain: "p = -4, q = 3." },
-        { q: "13. Grafik f(x) = 2x² + 3x - 5 memotong sumbu X di...", options: ["(1,0) dan (-2.5, 0)", "(-1,0) dan (2.5, 0)", "(1,0) dan (2.5, 0)", "(-1,0) dan (-2.5, 0)"], answer: 0, explain: "Faktorkan: (2x+5)(x-1)." },
-        { q: "14. Tinggi maksimum bola h(t) = -5t² + 20t...", options: ["20 meter", "40 meter", "10 meter", "15 meter"], answer: 0, explain: "t = 2, h(2) = 20." },
-        { q: "15. f(x) = ax² + bx + c selalu positif jika...", options: ["a > 0 dan D < 0", "a < 0 dan D < 0", "a > 0 dan D > 0", "a < 0 dan D > 0"], answer: 0, explain: "Buka ke atas dan tidak memotong sumbu X." },
-        { q: "16. Invers f(x) = 4x - 8...", options: ["(x + 8) / 4", "(x - 8) / 4", "4x + 8", "1 / (4x - 8)"], answer: 0, explain: "x = (y+8)/4." },
-        { q: "17. f(x) = 2x + 5, nilai f⁻¹(3)...", options: ["-1", "1", "11", "4"], answer: 0, explain: "2a + 5 = 3 -> a = -1." },
-        { q: "18. Invers f(x) = x² + 1 (x ≥ 0)...", options: ["√(x - 1)", "√(x + 1)", "x² - 1", "x² + 1"], answer: 0, explain: "x = √(y-1)." },
-        { q: "19. Invers f(x) = (3x - 1) / (x + 2)...", options: ["(-2x - 1) / (x - 3)", "(2x + 1) / (x - 3)", "(x + 2) / (3x - 1)", "(3x + 1) / (x - 2)"], answer: 0, explain: "x(y-3) = -2y-1." },
-        { q: "20. Invers f(x) = 5 - 2x...", options: ["(5 - x) / 2", "(x - 5) / 2", "(x + 5) / 2", "(5 + x) / 2"], answer: 0, explain: "2x = 5 - y." },
-        { q: "21. Invers f(x) = x³...", options: ["∛x", "x³", "1/x³", "x⁻³"], answer: 0, explain: "Akar pangkat tiga." },
-        { q: "22. f(x)=2x+1, g(x)=3x-4, (f ∘ g)⁻¹...", options: ["(x + 7) / 6", "(x - 7) / 6", "(x + 1) / 6", "(x - 1) / 6"], answer: 0, explain: "6x-7, invers (x+7)/6." },
-        { q: "23. Sifat invers...", options: ["(f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹", "(f ∘ g)⁻¹ = f⁻¹ ∘ g⁻¹", "(f ∘ g)⁻¹ = f ∘ g⁻¹", "(f ∘ g)⁻¹ = f⁻¹ ∘ g"], answer: 0, explain: "Urutan dibalik." },
-        { q: "24. Grafik f dan f⁻¹ simetris terhadap...", options: ["y = x", "y = -x", "Sumbu X", "Sumbu Y"], answer: 0, explain: "Pencerminan y = x." },
-        { q: "25. f(x) = 2x - 3, (f⁻¹ ∘ f)(5)...", options: ["5", "7", "3", "2"], answer: 0, explain: "Identitas, hasilnya 5." },
-        { q: "26. Invers f(x) = x² - 4x + 5 (x ≥ 2)...", options: ["2 + √(x - 1)", "2 - √(x - 1)", "-2 + √(x + 1)", "√(x - 5)"], answer: 0, explain: "x = 2 + √(y-1)." },
-        { q: "27. f(x) = (x - 2) / 3, f⁻¹(-1)...", options: ["-1", "1", "5", "-5"], answer: 0, explain: "(x-2)/3 = -1 -> x = -1." },
-        { q: "28. f(x)=2x, g(x)=x+3, (g ∘ f)⁻¹(x)...", options: ["(x - 3) / 2", "(x + 3) / 2", "2x - 3", "2x + 3"], answer: 0, explain: "2x+3, invers (x-3)/2." },
-        { q: "29. f(x)=3x+p, f⁻¹(2)=-4, nilai p...", options: ["14", "-14", "10", "-10"], answer: 0, explain: "f(-4)=2 -> -12+p=2 -> p=14." },
-        { q: "30. Syarat fungsi punya invers...", options: ["Bijektif", "Selalu positif", "Fungsi kuadrat", "Memotong sumbu X dan Y"], answer: 0, explain: "Harus bijektif." }
+        { q: "7. Akar-akar dari persamaan x² - 2x - 8 = 0 menggunakan Rumus ABC adalah...", options: ["x = 4 dan x = -2", "x = -4 dan x = 2", "x = 4 dan x = 2", "x = -4 dan x = -2"], answer: 0, explain: "D = 4 + 32 = 36. x = (2 ± 6)/2. x₁ = 8/2 = 4, x₂ = -4/2 = -2." },
+        { q: "8. Jika x₁ dan x₂ adalah akar dari x² - 5x + 6 = 0, maka nilai x₁ + x₂ adalah...", options: ["5", "-5", "6", "-6"], answer: 0, explain: "Rumus Vieta: x₁ + x₂ = -b/a = -(-5)/1 = 5." },
+        { q: "9. Fungsi kuadrat melalui (2,0), (-3,0), (0,6)...", options: ["f(x) = -x² - x + 6", "f(x) = x² + x - 6", "f(x) = -x² + x + 6", "f(x) = x² - x - 6"], answer: 0, explain: "f(x) = a(x-2)(x+3). Substitusi (0,6) -> a = -1." },
+        { q: "10. Sumbu simetri f(x) = 3x² - 12x + 7...", options: ["x = 2", "x = -2", "x = 4", "x = -4"], answer: 0, explain: "x = 12/6 = 2." },
+        { q: "11. Nilai minimum f(x) = x² - 2x + 4...", options: ["3", "4", "1", "-3"], answer: 0, explain: "xₚ = 1, yₚ = 1 - 2 + 4 = 3." },
+        { q: "12. Grafik y = x² - 4x + 4 memotong sumbu X di...", options: ["Satu titik (2,0)", "Dua titik", "Tidak memotong", "Tiga titik"], answer: 0, explain: "D = 0, menyinggung di x = 2." },
+        { q: "13. Nilai maksimum f(x) = -x² + 4x - 3...", options: ["1", "-1", "3", "-3"], answer: 0, explain: "xₚ = 2, yₚ = 1." },
+        { q: "14. Puncak f(x) = x² + px + q di (2, -1), nilai p dan q...", options: ["p = -4, q = 3", "p = 4, q = 3", "p = -4, q = -3", "p = 4, q = -3"], answer: 0, explain: "p = -4, q = 3." },
+        { q: "15. Grafik f(x) = 2x² + 3x - 5 memotong sumbu X di...", options: ["(1,0) dan (-2.5, 0)", "(-1,0) dan (2.5, 0)", "(1,0) dan (2.5, 0)", "(-1,0) dan (-2.5, 0)"], answer: 0, explain: "Faktorkan: (2x+5)(x-1)." },
+        { q: "16. Tinggi maksimum bola h(t) = -5t² + 20t...", options: ["20 meter", "40 meter", "10 meter", "15 meter"], answer: 0, explain: "t = 2, h(2) = 20." },
+        { q: "17. f(x) = ax² + bx + c selalu positif jika...", options: ["a > 0 dan D < 0", "a < 0 dan D < 0", "a > 0 dan D > 0", "a < 0 dan D > 0"], answer: 0, explain: "Buka ke atas dan tidak memotong sumbu X." },
+        
+        // --- FUNGSI INVERS (18-32) ---
+        { q: "18. Invers f(x) = 4x - 8...", options: ["(x + 8) / 4", "(x - 8) / 4", "4x + 8", "1 / (4x - 8)"], answer: 0, explain: "x = (y+8)/4." },
+        { q: "19. f(x) = 2x + 5, nilai f⁻¹(3)...", options: ["-1", "1", "11", "4"], answer: 0, explain: "2a + 5 = 3 -> a = -1." },
+        { q: "20. Invers f(x) = x² + 1 (x ≥ 0)...", options: ["√(x - 1)", "√(x + 1)", "x² - 1", "x² + 1"], answer: 0, explain: "x = √(y-1)." },
+        { q: "21. Invers f(x) = (3x - 1) / (x + 2)...", options: ["(-2x - 1) / (x - 3)", "(2x + 1) / (x - 3)", "(x + 2) / (3x - 1)", "(3x + 1) / (x - 2)"], answer: 0, explain: "x(y-3) = -2y-1." },
+        { q: "22. Invers f(x) = 5 - 2x...", options: ["(5 - x) / 2", "(x - 5) / 2", "(x + 5) / 2", "(5 + x) / 2"], answer: 0, explain: "2x = 5 - y." },
+        { q: "23. Invers f(x) = x³...", options: ["∛x", "x³", "1/x³", "x⁻³"], answer: 0, explain: "Akar pangkat tiga." },
+        { q: "24. f(x)=2x+1, g(x)=3x-4, (f ∘ g)⁻¹...", options: ["(x + 7) / 6", "(x - 7) / 6", "(x + 1) / 6", "(x - 1) / 6"], answer: 0, explain: "6x-7, invers (x+7)/6." },
+        { q: "25. Sifat invers...", options: ["(f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹", "(f ∘ g)⁻¹ = f⁻¹ ∘ g⁻¹", "(f ∘ g)⁻¹ = f ∘ g⁻¹", "(f ∘ g)⁻¹ = f⁻¹ ∘ g"], answer: 0, explain: "Urutan dibalik." },
+        { q: "26. Grafik f dan f⁻¹ simetris terhadap...", options: ["y = x", "y = -x", "Sumbu X", "Sumbu Y"], answer: 0, explain: "Pencerminan y = x." },
+        { q: "27. f(x) = 2x - 3, (f⁻¹ ∘ f)(5)...", options: ["5", "7", "3", "2"], answer: 0, explain: "Identitas, hasilnya 5." },
+        { q: "28. Invers f(x) = x² - 4x + 5 (x ≥ 2)...", options: ["2 + √(x - 1)", "2 - √(x - 1)", "-2 + √(x + 1)", "√(x - 5)"], answer: 0, explain: "x = 2 + √(y-1)." },
+        { q: "29. f(x) = (x - 2) / 3, f⁻¹(-1)...", options: ["-1", "1", "5", "-5"], answer: 0, explain: "(x-2)/3 = -1 -> x = -1." },
+        { q: "30. f(x)=2x, g(x)=x+3, (g ∘ f)⁻¹(x)...", options: ["(x - 3) / 2", "(x + 3) / 2", "2x - 3", "2x + 3"], answer: 0, explain: "2x+3, invers (x-3)/2." },
+        { q: "31. f(x)=3x+p, f⁻¹(2)=-4, nilai p...", options: ["14", "-14", "10", "-10"], answer: 0, explain: "f(-4)=2 -> -12+p=2 -> p=14." },
+        { q: "32. Syarat fungsi punya invers...", options: ["Bijektif", "Selalu positif", "Fungsi kuadrat", "Memotong sumbu X dan Y"], answer: 0, explain: "Harus bijektif." }
     ];
 
     const quizWrapper = document.getElementById('quiz-wrapper');
     let score = 0;
     let answeredCount = 0;
+    const totalSoal = quizData.length;
 
     function toggleMateri(element) {
         const section = element.parentElement;
@@ -390,7 +521,7 @@
                     explainDiv.style.display = 'block';
                     answeredCount++;
 
-                    if (answeredCount === quizData.length) {
+                    if (answeredCount === totalSoal) {
                         document.getElementById('score-board').style.display = 'block';
                         document.getElementById('final-score').innerText = score;
                     }
